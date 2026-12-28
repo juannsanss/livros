@@ -1,0 +1,250 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh; /* Ocupa toda a altura da tela */
+    background-color: rgb(75, 10, 10);
+    color: white;
+    padding-top: 30px;
+}
+
+.card {
+    margin: 30px; /* Espaçamento externo do card */
+    max-width: 800px; /* Largura máxima do card */
+    display: flex; /* Organiza os elementos lado a lado */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25); /* Adiciona sombra */
+    border-radius: 8px; /* Arredonda os cantos */
+    overflow: hidden; /* Esconde o conteúdo que ultrapassar os limites */
+}
+
+.card:hover{
+    background-color: rgb(58, 7, 7);
+}
+
+.card .capa {
+    margin: 25px;
+    width: 160px; /* Define a largura da área da capa */
+    flex-shrink: 0; /* Impede que a capa diminua */
+}
+
+.card .capa img {
+    margin: 25px;
+    width: 100%; /* Ocupa toda a largura do elemento pai */
+    height: 100%; /* Ocupa toda a altura do elemento pai */
+    object-fit: cover; /* Ajusta a imagem sem distorcê-la */
+    display: block; /* Remove o espaço extra abaixo da imagem */
+}
+
+.conteudo {
+    display: flex; /* Ativa o flexbox */
+    flex-direction: column; /* Organiza os elementos em coluna */
+    gap: 15px; /* Espaçamento entre os elementos */
+    padding: 20px; /* Espaçamento interno */
+    margin-top: 20px;
+}
+
+.previa {
+    text-align: justify;
+}
+
+.titulo{
+    font-weight: bold;
+    font-size: 25px;
+}
+
+.botao {
+    text-decoration: none;
+    background-color: rgb(177, 2, 2);
+    color: white; /* Deixa o texto branco */
+    padding: 10px;
+    margin-top: 30px; /* Espaço entre a sinopse e o botão */
+    align-self: flex-start; /* Centraliza o botão horizontalmente */
+    display: inline-block;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+    transition: 0.3s; /* Duração da transição */
+}
+
+.botao:hover{
+    background-color: rgb(136, 1, 1);
+}
+
+.rodape {
+    background-color: #1a0508;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: auto; /* Empurra o rodapé para baixo */
+    width: 100%; /* Ocupa toda a largura */
+    box-sizing: border-box; /* Evita ultrapassar a tela */
+}
+
+.lista-capitulos {
+    display: flex; /* Coloca os cards lado a lado */
+    flex-wrap: wrap; /* Permite criar novas linhas */
+    justify-content: center; /* Centraliza os cards */
+    gap: 25px; /* Espaço entre os cards */
+    width: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.card-capitulo {
+    display: flex;
+    flex-direction: column; /* Imagem em cima e título embaixo */
+    align-items: center;
+    width: 180px;
+    text-decoration: none;
+    color: white;
+    background-color: #300609;
+    border-radius: 8px;
+    overflow: hidden;
+    padding-bottom: 15px;
+    transition: 0.3s;
+}
+
+.card-capitulo:hover {
+    background-color: #5a0b12;
+    transform: translateY(-5px);
+}
+
+.card-capitulo img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.conteudo-capitulo {
+    padding: 15px 5px 0;
+    text-align: center;
+}
+
+.conteudo-capitulo .titulo {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.card-leitura {
+    background-color: #300609; /* Fundo do card */
+    border: 1px solid #8b3038; /* Borda avermelhada */
+    border-radius: 10px; /* Arredonda os cantos */
+    padding: 30px; /* Espaçamento interno */
+    max-width: 800px; /* Largura máxima */
+    width: 90%; /* Adapta à tela */
+    margin: 30px auto; /* Centraliza o card */
+    box-sizing: border-box;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.card-leitura h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.card-leitura p {
+    text-align: justify; /* Justifica o texto */
+    line-height: 1.8; /* Espaçamento entre linhas */
+    margin-bottom: 15px;
+}
+
+.voltar {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    font-size: 30px;
+    margin: 20px;
+    transition: 0.3s;
+}
+
+.voltar:hover {
+    animation: pulsar 0.8s infinite alternate;
+}
+
+@keyframes pulsar {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+}
+
+.voltar {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    margin: 0;
+}
+/* RESPONSIVIDADE PARA CELULARES */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 0 0;
+    }
+
+    .card {
+        flex-direction: column; /* Coloca a capa em cima do texto */
+        width: 100%;
+        max-width: 400px;
+        margin: 15px 0;
+    }
+
+    .card .capa {
+        width: 160px;
+        margin: 20px auto 0; /* Centraliza a capa */
+    }
+
+    .conteudo {
+        padding: 20px;
+        margin-top: 0;
+    }
+
+    .titulo {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .previa {
+        font-size: 14px;
+        text-align: justify;
+    }
+
+    .botao {
+        align-self: center;
+        margin-top: 15px;
+    }
+
+    .rodape {
+        width: 100%;
+        padding: 25px 15px;
+        margin-top: auto;
+    }
+
+
+    .lista-capitulos {
+        flex-direction: column; /* Coloca os cards um abaixo do outro */
+        align-items: center; /* Centraliza os cards */
+        gap: 20px;
+    }
+
+    .card-capitulo {
+        width: 100%; /* Ocupa a largura disponível */
+        max-width: 300px;
+    }
+
+    .card-capitulo img {
+    width: 100%;
+    height: auto; /* Mantém a proporção original */
+    object-fit: contain; /* Exibe a imagem inteira */
+    display: block;
+}
+}
